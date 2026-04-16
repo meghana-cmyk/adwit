@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AdwitAds — Total Q | Start Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ─── Reset & Base ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --primary: #1a56db;
+  --primary-light: #ebf0ff;
+  --primary-hover: #1648c0;
+  --danger: #d92d3e;
+  --danger-light: #fff0f1;
+  --danger-mid: #fca5a5;
+  --warning: #c27803;
+  --warning-light: #fffbeb;
+  --warning-mid: #fcd34d;
+  --success: #057a55;
+  --success-light: #ecfdf5;
+  --purple: #6c2bd9;
+  --purple-light: #f5f0ff;
+  --teal: #0e7490;
+  --teal-light: #ecfeff;
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --border: #e5e7ef;
+  --border-light: #f0f1f7;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --text-tertiary: #9ca3af;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --font: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.08);
+}
+
+html, body { font-family: var(--font); background: var(--bg); color: var(--text-primary); font-size: 14px; line-height: 1.5; min-height: 100vh; }
+
+/* ─── Layout ─── */
+.app-wrap { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* ─── Top Nav ─── */
+.topnav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 32px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+.nav-logo {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -.02em;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-logo .logo-dot { color: var(--primary); }
+.nav-links { display: flex; gap: 4px; flex: 1; }
+.nav-link {
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all .15s;
+}
+.nav-link:hover { background: var(--bg); color: var(--text-primary); }
+.nav-link.active { background: var(--primary-light); color: var(--primary); }
+.nav-right { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.nav-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0 12px;
+  height: 36px;
+}
+.nav-search input {
+  border: none;
+  background: transparent;
+  font-family: var(--font);
+  font-size: 13px;
+  color: var(--text-primary);
+  outline: none;
+  width: 160px;
+}
+.nav-search input::placeholder { color: var(--text-tertiary); }
+.nav-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.nav-bell {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+.nav-bell svg { width: 16px; height: 16px; stroke: var(--text-secondary); fill: none; }
+.bell-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  background: var(--danger);
+  border-radius: 50%;
+  border: 1.5px solid var(--surface);
+}
+
+/* ─── Tab Strip ─── */
+.tab-strip {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.tab-btn {
+  padding: 12px 20px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all .15s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tab-btn:hover { color: var(--text-primary); }
+.tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+.tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.tab-btn.active .tab-count { background: var(--primary); color: #fff; }
+.tab-btn:not(.active) .tab-count { background: var(--border); color: var(--text-secondary); }
+
+/* ─── Main Content ─── */
+.main-content { padding: 24px; flex: 1; }
+
+/* ─── Stats Strip ─── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+}
+.stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--text-tertiary);
+  margin-bottom: 6px;
+}
+.stat-value {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-sub {
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+}
+.stat-card.danger .stat-value { color: var(--danger); }
+.stat-card.warning .stat-value { color: var(--warning); }
+.stat-card.success .stat-value { color: var(--success); }
+
+/* ─── Suggest Banner ─── */
+.suggest-banner {
+  background: var(--surface);
+  border: 1.5px solid var(--primary);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.suggest-icon-wrap {
+  width: 38px;
+  height: 38px;
+  background: var(--primary-light);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.suggest-icon-wrap svg { width: 18px; height: 18px; stroke: var(--primary); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.suggest-body { flex: 1; min-width: 0; }
+.suggest-eyebrow {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+.suggest-title { font-size: 14px; font-weight: 600; color: var(--text-primary); display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+.suggest-meta { font-size: 12.5px; color: var(--text-secondary); }
+.suggest-meta span { color: var(--text-tertiary); margin: 0 4px; }
+.btn-suggest-claim {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 8px 20px;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s, transform .1s;
+  flex-shrink: 0;
+}
+.btn-suggest-claim:hover { background: var(--primary-hover); }
+.btn-suggest-claim:active { transform: scale(.98); }
+.btn-suggest-claim:disabled { background: var(--success); cursor: default; }
+
+/* ─── Toolbar ─── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.toolbar-left { display: flex; align-items: center; gap: 8px; flex: 1; flex-wrap: wrap; }
+.toolbar-right { display: flex; align-items: center; gap: 8px; }
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0 12px;
+  height: 36px;
+  transition: border-color .15s;
+}
+.search-box:focus-within { border-color: var(--primary); }
+.search-box svg { width: 14px; height: 14px; stroke: var(--text-tertiary); fill: none; flex-shrink: 0; }
+.search-box input {
+  border: none;
+  background: transparent;
+  font-family: var(--font);
+  font-size: 13px;
+  color: var(--text-primary);
+  outline: none;
+  width: 200px;
+}
+.search-box input::placeholder { color: var(--text-tertiary); }
+.filter-select {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-family: var(--font);
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color .15s;
+}
+.filter-select:focus { border-color: var(--primary); }
+.chip-group { display: flex; gap: 6px; align-items: center; }
+.chip {
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+  white-space: nowrap;
+}
+.chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+.chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.chip.active-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+.chip.active-warning { background: var(--warning); color: #fff; border-color: var(--warning); }
+
+/* ─── Table Card ─── */
+.table-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.tbl-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+thead th {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--text-tertiary);
+  padding: 11px 14px;
+  text-align: left;
+  background: #f8f9fc;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+thead th.sortable { cursor: pointer; user-select: none; }
+thead th.sortable:hover { color: var(--text-secondary); }
+tbody tr {
+  border-bottom: 1px solid var(--border-light);
+  cursor: pointer;
+  transition: background .1s;
+}
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: #f8f9fc; }
+tbody tr.expanded-parent { background: #f0f4ff; }
+tbody tr.expand-row { background: #f4f6fa; cursor: default; }
+tbody tr.expand-row:hover { background: #f4f6fa; }
+td {
+  padding: 12px 14px;
+  vertical-align: middle;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+.urg-bar-cell { padding: 0 !important; width: 4px; }
+.urg-bar { width: 4px; height: 100%; min-height: 48px; border-radius: 0; }
+.urg-red { background: var(--danger); }
+.urg-amber { background: var(--warning); }
+.urg-none { background: transparent; }
+
+/* ─── Cell Badges ─── */
+.id-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--bg);
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+.pub-name { font-weight: 500; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.size-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  background: var(--bg);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.type-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.type-cr { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+.type-bc { background: var(--purple-light); color: #4c1d95; border: 1px solid #c4b5fd; }
+.type-fi { background: #fffbeb; color: #78350f; border: 1px solid #fde68a; }
+.due-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.due-today { background: var(--danger-light); color: #9b1c1c; border: 1px solid var(--danger-mid); }
+.due-tomorrow { background: var(--warning-light); color: #78350f; border: 1px solid var(--warning-mid); }
+.due-ok { background: var(--success-light); color: #064e3b; border: 1px solid #a7f3d0; }
+.tag-urgent {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  background: var(--danger);
+  color: #fff;
+}
+.copy-text {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+.btn-claim {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--primary);
+  background: transparent;
+  color: var(--primary);
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .15s;
+}
+.btn-claim:hover { background: var(--primary); color: #fff; }
+.btn-claim:disabled { background: var(--success-light); color: var(--success); border-color: #a7f3d0; cursor: default; }
+.chevron {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--text-tertiary);
+  border-bottom: 2px solid var(--text-tertiary);
+  transform: rotate(45deg);
+  transition: transform .2s;
+}
+.chevron.open { transform: rotate(-135deg); }
+
+/* ─── Expand Panel ─── */
+.expand-panel {
+  padding: 16px 20px 18px 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 20px;
+  align-items: start;
+  border-top: 1px solid var(--border);
+}
+.exp-section {}
+.exp-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--text-tertiary);
+  margin-bottom: 5px;
+}
+.exp-value { font-size: 13px; color: var(--text-primary); line-height: 1.6; }
+.exp-value.mono { font-family: var(--font-mono); font-size: 12px; }
+.btn-claim-lg {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 22px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s, transform .1s;
+  align-self: center;
+}
+.btn-claim-lg:hover { background: var(--primary-hover); }
+.btn-claim-lg:active { transform: scale(.98); }
+.btn-claim-lg:disabled { background: var(--success); cursor: default; }
+
+/* ─── Pagination ─── */
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+.pg-buttons { display: flex; gap: 4px; }
+.pg-btn {
+  height: 30px;
+  min-width: 30px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-family: var(--font);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.pg-btn:hover { border-color: var(--primary); color: var(--primary); }
+.pg-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.pg-btn:disabled { opacity: .4; cursor: default; }
+
+/* ─── Legend ─── */
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+}
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* ─── Empty state ─── */
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--text-tertiary);
+}
+.empty-state svg { width: 40px; height: 40px; stroke: var(--border); fill: none; stroke-width: 1.5; margin-bottom: 12px; }
+.empty-state p { font-size: 14px; }
+
+/* ─── Responsive ─── */
+@media (max-width: 900px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .expand-panel { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+  .main-content { padding: 16px; }
+}
+</style>
+</head>
+<body>
+<div class="app-wrap">
+
+<!-- Top Nav -->
+<nav class="topnav">
+  <a class="nav-logo" href="#">ad<span class="logo-dot">W</span>itads <span style="font-size:10px;font-weight:400;color:var(--text-tertiary);margin-left:4px">designer</span></a>
+  <div class="nav-links">
+    <a class="nav-link" href="#">Dashboard</a>
+    <a class="nav-link active" href="#">Production</a>
+    <a class="nav-link" href="#">Report</a>
+    <a class="nav-link" href="#">Tools</a>
+  </div>
+  <div class="nav-right">
+    <div class="nav-search">
+      <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--text-tertiary);fill:none;stroke-width:2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search by ID...">
+    </div>
+    <div class="nav-bell">
+      <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="bell-badge"></span>
+    </div>
+    <div class="nav-avatar">AW</div>
+  </div>
+</nav>
+
+<!-- Tab Strip -->
+<div class="tab-strip">
+  <button class="tab-btn" onclick="switchTab('myq', this)">
+    My Q <span class="tab-count">51</span>
+  </button>
+  <button class="tab-btn active" onclick="switchTab('totalq', this)">
+    Total Q <span class="tab-count" id="total-count">412</span>
+  </button>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Available</div>
+      <div class="stat-value" id="stat-avail">412</div>
+      <div class="stat-sub">unclaimed orders</div>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-label">Due today</div>
+      <div class="stat-value" id="stat-today">23</div>
+      <div class="stat-sub">need immediate pick</div>
+    </div>
+    <div class="stat-card warning">
+      <div class="stat-label">Due tomorrow</div>
+      <div class="stat-value" id="stat-tomorrow">61</div>
+      <div class="stat-sub">pick within hours</div>
+    </div>
+    <div class="stat-card success">
+      <div class="stat-label">Most common size</div>
+      <div class="stat-value" style="font-size:20px;color:var(--text-primary)">4W × 3H</div>
+      <div class="stat-sub">today's batch</div>
+    </div>
+  </div>
+
+  <!-- Suggest Banner -->
+  <div class="suggest-banner" id="suggest-banner">
+    <div class="suggest-icon-wrap">
+      <svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+    </div>
+    <div class="suggest-body">
+      <div class="suggest-eyebrow">Suggested next order for you</div>
+      <div class="suggest-title">
+        1490672 — City Times Publishing
+        <span class="tag-urgent">Due today 4pm</span>
+      </div>
+      <div class="suggest-meta">
+        Be Creative <span>·</span> 5W × 4H <span>·</span> "Grand Opening — The Corner Bakery, all welcome this Saturday"
+      </div>
+    </div>
+    <button class="btn-suggest-claim" id="btn-suggest" onclick="claimSuggested()">Claim &amp; start</button>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="search-input" placeholder="Search ID or publication..." oninput="applyFilters()">
+      </div>
+      <select class="filter-select" id="type-filter" onchange="applyFilters()">
+        <option value="">All types</option>
+        <option value="Camera Ready">Camera Ready</option>
+        <option value="Be Creative">Be Creative</option>
+        <option value="Follow Instructions">Follow Instructions</option>
+      </select>
+      <select class="filter-select" id="size-filter" onchange="applyFilters()">
+        <option value="">All sizes</option>
+        <option value="small">Small (≤3 col)</option>
+        <option value="medium">Medium (4 col)</option>
+        <option value="large">Large (5+ col)</option>
+      </select>
+      <div class="chip-group">
+        <button class="chip active" onclick="setQuick('all', this)">All</button>
+        <button class="chip" onclick="setQuick('today', this)">Due today</button>
+        <button class="chip" onclick="setQuick('tomorrow', this)">Due tomorrow</button>
+        <button class="chip" onclick="setQuick('cr', this)">Camera Ready</button>
+      </div>
+    </div>
+    <div class="toolbar-right">
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--danger)"></div>Due today</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--warning)"></div>Due tomorrow</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--border)"></div>2+ days</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Card -->
+  <div class="table-card">
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:4px;padding:0"></th>
+            <th style="width:110px" class="sortable">Order ID</th>
+            <th style="width:180px">Publication</th>
+            <th style="width:80px">Size</th>
+            <th style="width:140px">Type</th>
+            <th style="width:130px">Due</th>
+            <th>Copy snippet</th>
+            <th style="width:110px"></th>
+            <th style="width:36px"></th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+      <div id="empty-state" class="empty-state" style="display:none">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <p>No orders match your filters</p>
+      </div>
+    </div>
+    <div class="pagination-bar">
+      <span id="pg-label">Showing 1–8 of 412 orders</span>
+      <div class="pg-buttons">
+        <button class="pg-btn" disabled>&lsaquo;</button>
+        <button class="pg-btn active">1</button>
+        <button class="pg-btn">2</button>
+        <button class="pg-btn">3</button>
+        <span style="padding:0 4px;color:var(--text-tertiary)">…</span>
+        <button class="pg-btn">17</button>
+        <button class="pg-btn">&rsaquo;</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+const ORDERS = [
+  { id:'1490672', pub:'City Times Publishing', w:5, h:4, type:'Be Creative', urg:'today', due:'Today 4:00 pm', copy:'Grand Opening — The Corner Bakery, all welcome this Saturday', notes:'Full color. Use warm tones. Include address prominently. Reference uploaded logo.', color:'Color' },
+  { id:'1490677', pub:'Deccan Herald', w:3, h:3, type:'Camera Ready', urg:'today', due:'Today 5:30 pm', copy:'Annual Holiday Craft Show — Vendors wanted, stalls available', notes:'Client will supply PDF. Package and upload InDesign + Links + Fonts.', color:'Color' },
+  { id:'1490694', pub:'Metro Daily', w:4, h:2, type:'Follow Instructions', urg:'today', due:'Today 6:00 pm', copy:'Zem Zem Shrine Center — Community Events 2024 calendar', notes:'Match last year\'s layout. Reference file in Downloads tab.', color:'B&W' },
+  { id:'1486710', pub:'Demo Publishing', w:2, h:3, type:'Be Creative', urg:'tomorrow', due:'Tomorrow 10:00 am', copy:'Pre-owned Cars — Huge savings, drive away today, no credit check', notes:'Automotive vertical. Include phone number prominently. Bold and punchy.', color:'Color' },
+  { id:'1489690', pub:'City Times Publishing', w:5, h:3, type:'Camera Ready', urg:'tomorrow', due:'Tomorrow 12:00 pm', copy:'Real Estate Open House — 3BHK in prime Indiranagar location', notes:'Camera Ready — client supplying all files. Just package and verify.', color:'Color' },
+  { id:'1479961', pub:'Bangalore Mirror', w:3, h:4, type:'Follow Instructions', urg:'tomorrow', due:'Tomorrow 2:00 pm', copy:'Wellness Clinic — Now accepting new patients, walk-ins welcome', notes:'Use brand colors #0055A4 and white only. Logo in links folder.', color:'Spot' },
+  { id:'1462219', pub:'New Indian Express', w:6, h:4, type:'Be Creative', urg:'ok', due:'Apr 12, 2:00 pm', copy:'Summer Sale — Up to 70% off all categories this weekend only', notes:'Retail. Bright and punchy. Full bleed preferred. Headline in 72pt+.', color:'Color' },
+  { id:'1443130', pub:'Times of India', w:4, h:3, type:'Camera Ready', urg:'ok', due:'Apr 13, 11:00 am', copy:'Legal Notice — Sharma & Associates LLP, High Court Matter', notes:'B&W. Standard legal notice format. No creative input needed.', color:'B&W' },
+  { id:'1434534', pub:'Prajavani', w:3, h:2, type:'Be Creative', urg:'ok', due:'Apr 14, 9:00 am', copy:'Akshaya Tritiya Gold Offers — Buy gold at best price guaranteed', notes:'Festive theme. Gold tones. Kannada + English copy provided.', color:'Color' },
+  { id:'1325414', pub:'Vijay Karnataka', w:5, h:5, type:'Follow Instructions', urg:'ok', due:'Apr 15, 3:00 pm', copy:'Government Tender Notice — Public Works Department, BBMP', notes:'Standard government ad format. No design creativity needed.', color:'B&W' },
+];
+
+let expandedId = null;
+let quickFilter = 'all';
+let claimedIds = new Set();
+
+function typeClass(t) {
+  if (t === 'Camera Ready') return 'type-cr';
+  if (t === 'Be Creative') return 'type-bc';
+  return 'type-fi';
+}
+function typeIcon(t) {
+  if (t === 'Camera Ready') return '<svg style="width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="4"/></svg>';
+  if (t === 'Be Creative') return '<svg style="width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+  return '<svg style="width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>';
+}
+function dueClass(u) {
+  if (u === 'today') return 'due-today';
+  if (u === 'tomorrow') return 'due-tomorrow';
+  return 'due-ok';
+}
+function urgBarClass(u) {
+  if (u === 'today') return 'urg-red';
+  if (u === 'tomorrow') return 'urg-amber';
+  return 'urg-none';
+}
+function sizeCategory(w) {
+  if (w <= 3) return 'small';
+  if (w === 4) return 'medium';
+  return 'large';
+}
+
+function getFiltered() {
+  const search = document.getElementById('search-input').value.toLowerCase();
+  const typeF = document.getElementById('type-filter').value;
+  const sizeF = document.getElementById('size-filter').value;
+  return ORDERS.filter(o => {
+    if (search && !o.id.includes(search) && !o.pub.toLowerCase().includes(search)) return false;
+    if (typeF && o.type !== typeF) return false;
+    if (sizeF && sizeCategory(o.w) !== sizeF) return false;
+    if (quickFilter === 'today' && o.urg !== 'today') return false;
+    if (quickFilter === 'tomorrow' && o.urg !== 'tomorrow') return false;
+    if (quickFilter === 'cr' && o.type !== 'Camera Ready') return false;
+    return true;
+  });
+}
+
+function applyFilters() { renderTable(); }
+
+function setQuick(val, el) {
+  quickFilter = val;
+  document.querySelectorAll('.chip').forEach(c => {
+    c.classList.remove('active', 'active-danger', 'active-warning');
+  });
+  el.classList.add('active');
+  renderTable();
+}
+
+function renderTable() {
+  const filtered = getFiltered();
+  const body = document.getElementById('table-body');
+  const empty = document.getElementById('empty-state');
+  const pgLabel = document.getElementById('pg-label');
+  const totalCount = document.getElementById('total-count');
+  const availStat = document.getElementById('stat-avail');
+
+  totalCount.textContent = filtered.length;
+  availStat.textContent = filtered.length;
+  pgLabel.textContent = 'Showing 1–' + Math.min(8, filtered.length) + ' of ' + filtered.length + ' orders';
+
+  if (filtered.length === 0) {
+    body.innerHTML = '';
+    empty.style.display = '';
+    return;
+  }
+  empty.style.display = 'none';
+  body.innerHTML = '';
+
+  filtered.forEach(o => {
+    const isExp = expandedId === o.id;
+    const isClaimed = claimedIds.has(o.id);
+    const claimLabel = isClaimed ? 'Claimed ✓' : 'Claim &amp; start';
+    const tr = document.createElement('tr');
+    if (isExp) tr.classList.add('expanded-parent');
+    tr.innerHTML = `
+      <td class="urg-bar-cell"><div class="urg-bar ${urgBarClass(o.urg)}"></div></td>
+      <td><span class="id-code">${o.id}</span></td>
+      <td><span class="pub-name">${o.pub}</span></td>
+      <td><span class="size-pill">${o.w}W×${o.h}H</span></td>
+      <td><span class="type-pill ${typeClass(o.type)}">${typeIcon(o.type)} ${o.type}</span></td>
+      <td><span class="due-pill ${dueClass(o.urg)}">${o.due}</span></td>
+      <td><span class="copy-text">${o.copy}</span></td>
+      <td><button class="btn-claim" ${isClaimed ? 'disabled' : ''} onclick="claimOrder(event,'${o.id}')">${claimLabel}</button></td>
+      <td style="text-align:center"><span class="chevron ${isExp ? 'open' : ''}" id="chev-${o.id}"></span></td>
+    `;
+    tr.onclick = (e) => {
+      if (e.target.classList.contains('btn-claim') || e.target.closest('.btn-claim')) return;
+      toggleExpand(o.id);
+    };
+    body.appendChild(tr);
+
+    if (isExp) {
+      const expTr = document.createElement('tr');
+      expTr.classList.add('expand-row');
+      expTr.innerHTML = `<td colspan="9" style="padding:0">
+        <div class="expand-panel">
+          <div class="exp-section">
+            <div class="exp-label">Notes &amp; instructions</div>
+            <div class="exp-value">${o.notes}</div>
+            <div class="exp-label" style="margin-top:12px">Color</div>
+            <div class="exp-value">${o.color}</div>
+          </div>
+          <div class="exp-section">
+            <div class="exp-label">Full copy / content</div>
+            <div class="exp-value">${o.copy}</div>
+          </div>
+          <div class="exp-section">
+            <div class="exp-label">Publication</div>
+            <div class="exp-value">${o.pub}</div>
+            <div class="exp-label" style="margin-top:12px">Ad size</div>
+            <div class="exp-value mono">${o.w}W × ${o.h}H</div>
+            <div class="exp-label" style="margin-top:12px">Type</div>
+            <div class="exp-value">${o.type}</div>
+          </div>
+          <div>
+            <button class="btn-claim-lg" ${isClaimed ? 'disabled' : ''} onclick="claimOrder(event,'${o.id}')">
+              ${isClaimed ? 'Claimed ✓' : 'Claim &amp; start'}
+            </button>
+          </div>
+        </div>
+      </td>`;
+      body.appendChild(expTr);
+    }
+  });
+}
+
+function toggleExpand(id) {
+  expandedId = expandedId === id ? null : id;
+  renderTable();
+}
+
+function claimOrder(e, id) {
+  e.stopPropagation();
+  claimedIds.add(id);
+  if (expandedId === id) expandedId = null;
+  renderTable();
+}
+
+function claimSuggested() {
+  const btn = document.getElementById('btn-suggest');
+  btn.textContent = 'Claimed ✓';
+  btn.disabled = true;
+  claimedIds.add('1490672');
+  renderTable();
+}
+
+function switchTab(tab, el) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+renderTable();
+</script>
+</body>
+</html>
