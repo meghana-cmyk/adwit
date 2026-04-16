@@ -40,9 +40,20 @@
   --font-mono: 'DM Mono', monospace;
   --shadow-sm: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
   --shadow-md: 0 4px 12px rgba(0,0,0,.08);
+  --shadow-lg: 0 16px 38px rgba(17, 24, 39, 0.12);
 }
 
-html, body { font-family: var(--font); background: var(--bg); color: var(--text-primary); font-size: 14px; line-height: 1.5; min-height: 100vh; }
+html, body {
+  font-family: var(--font);
+  background:
+    radial-gradient(1200px 420px at 15% -12%, #dbeafe 0%, rgba(219, 234, 254, 0) 58%),
+    radial-gradient(820px 380px at 100% -20%, #ede9fe 0%, rgba(237, 233, 254, 0) 60%),
+    var(--bg);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
 
 /* ─── Layout ─── */
 .app-wrap { display: flex; flex-direction: column; min-height: 100vh; }
@@ -185,6 +196,41 @@ html, body { font-family: var(--font); background: var(--bg); color: var(--text-
 /* ─── Main Content ─── */
 .main-content { padding: 24px; flex: 1; }
 
+/* ─── Hero Summary ─── */
+.summary-hero {
+  margin-bottom: 16px;
+  border-radius: var(--radius-xl);
+  border: 1px solid #dbe6ff;
+  background: linear-gradient(120deg, #eef4ff 0%, #f7f4ff 100%);
+  box-shadow: var(--shadow-md);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.summary-title { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+.summary-sub { font-size: 12px; color: var(--text-secondary); }
+.summary-tags { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.summary-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #c8d7ff;
+  background: rgba(255, 255, 255, .85);
+  color: #1e3a8a;
+  border-radius: 999px;
+  height: 28px;
+  padding: 0 11px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.summary-tag .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
 /* ─── Stats Strip ─── */
 .stats-grid {
   display: grid;
@@ -198,7 +244,9 @@ html, body { font-family: var(--font); background: var(--bg); color: var(--text-
   border-radius: var(--radius-lg);
   padding: 16px 18px;
   box-shadow: var(--shadow-sm);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: #d4ddf3; }
 .stat-label {
   font-size: 11px;
   font-weight: 600;
@@ -348,7 +396,7 @@ html, body { font-family: var(--font); background: var(--bg); color: var(--text-
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-lg);
 }
 .tbl-wrap { overflow-x: auto; }
 table {
@@ -367,6 +415,9 @@ thead th {
   background: #f8f9fc;
   border-bottom: 1px solid var(--border);
   white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 3;
 }
 thead th.sortable { cursor: pointer; user-select: none; }
 thead th.sortable:hover { color: var(--text-secondary); }
@@ -560,6 +611,10 @@ td {
 .pg-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 .pg-btn:disabled { opacity: .4; cursor: default; }
 
+.table-card:has(.tbl-wrap) {
+  border-color: #dce4f8;
+}
+
 /* ─── Legend ─── */
 .legend {
   display: flex;
@@ -584,11 +639,13 @@ td {
 @media (max-width: 900px) {
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .expand-panel { grid-template-columns: 1fr 1fr; }
+  .summary-hero { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 600px) {
   .stats-grid { grid-template-columns: 1fr 1fr; }
   .nav-links { display: none; }
   .main-content { padding: 16px; }
+  .summary-tags { width: 100%; }
 }
 </style>
 </head>
@@ -629,6 +686,17 @@ td {
 
 <!-- Main Content -->
 <div class="main-content">
+  <div class="summary-hero">
+    <div>
+      <div class="summary-title">Production Queue Workspace</div>
+      <div class="summary-sub">Prioritize high-urgency orders first, then claim batches by size/type for faster throughput.</div>
+    </div>
+    <div class="summary-tags">
+      <span class="summary-tag"><span class="dot" style="background:var(--danger)"></span>23 due today</span>
+      <span class="summary-tag"><span class="dot" style="background:var(--warning)"></span>61 due tomorrow</span>
+      <span class="summary-tag"><span class="dot" style="background:var(--success)"></span>328 upcoming</span>
+    </div>
+  </div>
 
   <!-- Stats -->
   <div class="stats-grid">
