@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdwitAds — Listing Marketing Made Simple</title>
+  <!--
+  DEV NOTE — METRONIC ASSET SOURCE
+  Replace CDN paths with local bundle when integrating into AdwitAds Metronic repo:
+    <link rel="stylesheet" href="/assets/css/styles.bundle.css" />
+    <script src="/assets/js/scripts.bundle.js"></script>
+  Vite/Webpack: import '/path/to/metronic/src/sass/style.scss'
+  -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/metronic-framework@9.1.3/dist/css/styles.bundle.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    /*
+    ============================================================
+    DESIGN TOKENS
+    All brand colours live here as CSS custom properties.
+    If integrating into the Metronic repo's Sass pipeline,
+    migrate these into _variables.scss as $aw-* variables
+    and reference via CSS variables or direct Sass usage.
+    ============================================================
+    */
+    :root {
+      --aw-ink: #1a1a1a;
+      --aw-ink-muted: #6b6b6b;
+      --aw-ink-faint: #a8a8a8;
+      --aw-surface: #ffffff;
+      --aw-surface-2: #f7f6f3;
+      --aw-surface-3: #f0efe9;
+      --aw-border: #e2e0d8;
+      --aw-border-strong: #c8c5bc;
+      --aw-accent: #c0392b;
+      --aw-accent-gold: #f5a623;
+      --aw-radius: 14px;
+      --aw-radius-sm: 8px;
+    }
+    /* ── BASE ── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--aw-ink);
+      background: var(--aw-surface);
+      font-size: 15px;
+      line-height: 1.65;
+      margin: 0;
+    }
+    /* ── NAV ── */
+    .aw-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 48px;
+      border-bottom: 1px solid var(--aw-border);
+      background: var(--aw-surface);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+    .aw-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      color: var(--aw-ink);
+      text-decoration: none;
+      letter-spacing: -0.3px;
+      flex-shrink: 0;
+    }
+    .aw-logo span {
+      color: var(--aw-accent);
+    }
+    .aw-nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .aw-nav-links a {
+      font-size: 13px;
+      color: var(--aw-ink-muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .aw-nav-links a:hover {
+      color: var(--aw-ink);
+    }
+    /* Hamburger — hidden on desktop */
+    .aw-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .aw-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--aw-ink);
+      border-radius: 2px;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .aw-hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .aw-hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+    .aw-hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+    /* Mobile nav drawer */
+    .aw-mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--aw-surface);
+      border-bottom: 1px solid var(--aw-border);
+      padding: 16px 24px 24px;
+      gap: 0;
+    }
+    .aw-mobile-menu.open {
+      display: flex;
+    }
+    .aw-mobile-menu a {
+      font-size: 15px;
+      color: var(--aw-ink-muted);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--aw-border);
+    }
+    .aw-mobile-cta {
+      margin-top: 14px;
+      background: var(--aw-ink);
+      color: #fff;
+      border: none;
+      border-radius: var(--aw-radius-sm);
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      width: 100%;
+      text-align: center;
+    }
+    /* ── TICKER ── */
+    .aw-ticker {
+      background: var(--aw-accent-gold);
+      padding: 9px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .aw-ticker-inner {
+      display: inline-block;
+      animation: aw-scroll 24s linear infinite;
+      font-size: 12px;
+      font-weight: 500;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+    @keyframes aw-scroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+    /* ── SECTION SHELL ── */
+    .aw-section {
+      padding: 20px 20px;
+    }
+    .aw-section-alt {
+      background: var(--aw-surface-2);
+    }
+    .aw-section-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .aw-divider {
+      border: none;
+      border-top: 1px solid var(--aw-border);
+      margin: 0 48px;
+    }
+    .aw-section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--aw-ink-faint);
+      margin-bottom: 10px;
+    }
+    .aw-section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 34px;
+      color: var(--aw-ink);
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+    .aw-section-title.sm {
+      margin-bottom: 8px;
+    }
+    .aw-section-sub {
+      font-size: 14px;
+      color: var(--aw-ink-muted);
+      max-width: 480px;
+      margin-bottom: 36px;
+    }
+    /* ── HERO ── */
+    .aw-hero {
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 20px 24px 20px;
+    }
+    .aw-hero-tag {
+      display: inline-block;
+      background: var(--aw-surface-3);
+      border: 1px solid var(--aw-border);
+      color: var(--aw-ink-muted);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .aw-hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 35px;
+      line-height: 1.12;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+      margin-top: 0;
+    }
+    .aw-hero h1 em {
+      color: var(--aw-accent);
+      font-style: normal;
+    }
+    .aw-hero p {
+      font-size: 16px;
+      color: var(--aw-ink-muted);
+      max-width: 520px;
+      margin: 0 auto 12px;
+      line-height: 1.7;
+    }
+    .aw-hero-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .aw-hero-pills {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+    .aw-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--aw-ink-muted);
+    }
+    .aw-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--aw-accent-gold);
+      flex-shrink: 0;
+    }
+    /* ── BUTTONS ── */
+    .aw-btn-dark {
+      background: var(--aw-ink);
+      color: #fff;
+      border: none;
+      border-radius: var(--aw-radius-sm);
+      padding: 13px 28px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: background 0.15s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .aw-btn-dark:hover {
+      background: #333;
+    }
+    .aw-btn-dark.sm {
+      padding: 9px 18px;
+      font-size: 13px;
+    }
+    .aw-btn-outline {
+      background: transparent;
+      color: var(--aw-ink);
+      border: 1.5px solid var(--aw-border-strong);
+      border-radius: var(--aw-radius-sm);
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.15s;
+    }
+    .aw-btn-outline:hover {
+      border-color: var(--aw-ink);
+    }
+    .aw-btn-light {
+      background: #fff;
+      color: var(--aw-ink);
+      border: none;
+      border-radius: var(--aw-radius-sm);
+      padding: 13px 28px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+    }
+    /* ── HOW IT WORKS ── */
+    .aw-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .aw-step {
+      background: var(--aw-surface);
+      border: 1px solid var(--aw-border);
+      border-radius: var(--aw-radius);
+      padding: 28px 22px;
+      position: relative;
+    }
+    .aw-step-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 44px;
+      color: var(--aw-border-strong);
+      line-height: 1;
+      display: block;
+      margin-bottom: 14px;
+    }
+    .aw-step h3 {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      margin-top: 0;
+    }
+    .aw-step p {
+      font-size: 13px;
+      color: var(--aw-ink-muted);
+      line-height: 1.55;
+      margin: 0;
+    }
+    .aw-step-arrow {
+      position: absolute;
+      right: -13px;
+      top: 34px;
+      font-size: 18px;
+      color: var(--aw-border-strong);
+      z-index: 1;
+    }
+    /* ── SCOPE ── */
+    .aw-scope {
+      display: grid;
+      /* grid-template-columns: 1fr 1fr; */
+      border: 1px solid var(--aw-border);
+      border-radius: var(--aw-radius);
+      overflow: hidden;
+      padding: 12px;
+    }
+    .aw-scope-col {
+      padding: 36px 32px;
+    }
+    .aw-scope-col:first-child {
+      background: var(--aw-surface);
+      border-right: 1px solid var(--aw-border);
+    }
+    .aw-scope-col:last-child {
+      background: var(--aw-surface-2);
+    }
+    .aw-scope-col h3 {
+      font-size: 14px;
+      font-weight: 500;
+      margin: 0 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .aw-scope-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .aw-scope-list li {
+      font-size: 14px;
+      color: var(--aw-ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .aw-badge-yes {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #e8f5e9;
+      color: #2e7d32;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+    .aw-badge-no {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fce4e4;
+      color: #c62828;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+    .aw-scope-note {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--aw-ink-faint);
+      font-style: italic;
+    }
+    /* ── PRICING ── */
+    .aw-plans {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .aw-plan {
+      background: var(--aw-surface);
+      border: 1px solid var(--aw-border);
+      border-radius: var(--aw-radius);
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .aw-plan.featured {
+      border: 2px solid var(--aw-ink);
+    }
+    .aw-plan-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--aw-ink);
+      color: #fff;
+      font-size: 11px;
+      padding: 4px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+    .aw-plan-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--aw-ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 4px;
+    }
+    .aw-plan-price {
+      font-family: 'DM Serif Display', serif;
+      font-size: 38px;
+      color: var(--aw-ink);
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+    .aw-plan-price span {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--aw-ink-muted);
+      font-weight: 400;
+    }
+    .aw-plan-annual {
+      font-size: 12px;
+      color: var(--aw-ink-faint);
+      margin-bottom: 20px;
+      min-height: 18px;
+    }
+    .aw-plan-annual strong {
+      color: var(--aw-accent);
+    }
+    .aw-plan hr {
+      border: none;
+      border-top: 1px solid var(--aw-border);
+      margin: 0 0 18px;
+    }
+    .aw-plan-features {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+    .aw-plan-features li {
+      font-size: 13px;
+      color: var(--aw-ink-muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .aw-feat-check {
+      color: #2e7d32;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-size: 13px;
+    }
+    .aw-plan-cta {
+      margin-top: 22px;
+      background: var(--aw-surface-3);
+      border: 1px solid var(--aw-border);
+      color: var(--aw-ink);
+      padding: 11px;
+      border-radius: var(--aw-radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      width: 100%;
+      text-align: center;
+      transition: background 0.15s;
+    }
+    .aw-plan-cta:hover {
+      background: var(--aw-border);
+    }
+    .aw-plan.featured .aw-plan-cta {
+      background: var(--aw-ink);
+      color: #fff;
+      border-color: var(--aw-ink);
+    }
+    .aw-plan.featured .aw-plan-cta:hover {
+      background: #333;
+    }
+    /* ── FAQ ── */
+    .aw-faq {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .aw-faq-item {
+      border-bottom: 1px solid var(--aw-border);
+    }
+    .aw-faq-q {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--aw-ink);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      user-select: none;
+    }
+    .aw-faq-q .arrow {
+      color: var(--aw-ink-faint);
+      font-size: 20px;
+      line-height: 1;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+      margin-left: 12px;
+    }
+    .aw-faq-a {
+      font-size: 14px;
+      color: var(--aw-ink-muted);
+      line-height: 1.7;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s;
+    }
+    .aw-faq-item.open .aw-faq-a {
+      max-height: 200px;
+      padding-bottom: 18px;
+    }
+    .aw-faq-item.open .arrow {
+      transform: rotate(45deg);
+    }
+    /* ── CTA BAND ── */
+    .aw-cta-band {
+      background: var(--aw-ink);
+      padding: 80px 48px;
+      text-align: center;
+    }
+    .aw-cta-band h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 38px;
+      color: #fff;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+      margin-top: 0;
+    }
+    .aw-cta-band p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 15px;
+      max-width: 420px;
+      margin: 0 auto 28px;
+    }
+    /* ── FOOTER ── */
+    .aw-footer {
+      padding: 26px 48px;
+      border-top: 1px solid var(--aw-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .aw-footer p {
+      font-size: 12px;
+      color: var(--aw-ink-faint);
+      margin: 0;
+    }
+    .aw-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .aw-footer-links a {
+      font-size: 12px;
+      color: var(--aw-ink-muted);
+      text-decoration: none;
+      margin-left: 16px;
+    }
+    .aw-footer-links a:hover {
+      color: var(--aw-ink);
+    }
+    /* ── MODAL ── */
+    .aw-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .aw-modal-backdrop.active {
+      display: flex;
+    }
+    .aw-modal {
+      background: var(--aw-surface);
+      border-radius: var(--aw-radius);
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .aw-modal h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 26px;
+      margin: 0 0 6px;
+    }
+    .aw-modal>p {
+      font-size: 13px;
+      color: var(--aw-ink-muted);
+      margin-bottom: 24px;
+    }
+    .aw-modal-close {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: var(--aw-ink-faint);
+      cursor: pointer;
+      line-height: 1;
+    }
+    .aw-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .aw-form-group {
+      margin-bottom: 12px;
+    }
+    .aw-form-group label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--aw-ink-muted);
+      display: block;
+      margin-bottom: 5px;
+    }
+    .aw-form-group input {
+      width: 100%;
+      border: 1px solid var(--aw-border);
+      border-radius: var(--aw-radius-sm);
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--aw-ink);
+      background: var(--aw-surface);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .aw-form-group input:focus {
+      border-color: var(--aw-ink);
+    }
+    .aw-selected-plan {
+      background: var(--aw-surface-2);
+      border: 1px solid var(--aw-border);
+      border-radius: var(--aw-radius-sm);
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--aw-ink-muted);
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .aw-selected-plan strong {
+      color: var(--aw-ink);
+    }
+    .aw-submit-btn {
+      width: 100%;
+      background: var(--aw-ink);
+      color: #fff;
+      border: none;
+      border-radius: var(--aw-radius-sm);
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      margin-top: 8px;
+      transition: background 0.15s;
+    }
+    .aw-submit-btn:hover:not(:disabled) {
+      background: #333;
+    }
+    .aw-submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS
+       ── Tablet  ≤ 900px : 2-col steps + 2-col plans
+       ── Mobile  ≤ 600px : single column everything
+    ============================================================ */
+    @media (max-width: 900px) {
+      .aw-nav {
+        padding: 16px 24px;
+      }
+      .aw-nav-links {
+        display: none;
+      }
+      .aw-nav .aw-btn-dark {
+        display: none;
+      }
+      .aw-hamburger {
+        display: flex;
+      }
+      /* .aw-section   { padding: 56px 24px; } */
+      .aw-divider {
+        margin: 0 24px;
+      }
+      .aw-cta-band {
+        padding: 60px 24px;
+      }
+      .aw-footer {
+        padding: 20px 24px;
+      }
+      .aw-hero h1 {
+        font-size: 38px;
+        letter-spacing: -1px;
+      }
+      .aw-hero p {
+        font-size: 15px;
+      }
+      .aw-section-title {
+        font-size: 28px;
+      }
+      .aw-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .aw-step-arrow {
+        display: none;
+      }
+      .aw-plans {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 600px) {
+      .aw-hero {
+        padding: 24px 20px 24px;
+      }
+      .aw-hero h1 {
+        font-size: 30px;
+        letter-spacing: -0.5px;
+      }
+      .aw-hero p {
+        font-size: 14px;
+      }
+      .aw-hero-pills {
+        gap: 12px;
+      }
+      .aw-hero-btns {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .aw-hero-btns .aw-btn-dark,
+      .aw-hero-btns .aw-btn-outline {
+        text-align: center;
+        width: 100%;
+      }
+      /* .aw-section        { padding: 44px 20px; } */
+      .aw-section-title {
+        font-size: 24px;
+      }
+      .aw-divider {
+        margin: 0 20px;
+      }
+      .aw-steps {
+        grid-template-columns: 1fr;
+      }
+      .aw-scope {
+        grid-template-columns: 1fr;
+      }
+      .aw-scope-col:first-child {
+        border-right: none;
+        border-bottom: 1px solid var(--aw-border);
+      }
+      .aw-scope-col {
+        padding: 24px 20px;
+      }
+      .aw-plans {
+        grid-template-columns: 1fr;
+      }
+      .aw-plan.featured {
+        margin-top: 12px;
+      }
+      .aw-faq-q {
+        font-size: 14px;
+      }
+      .aw-cta-band {
+        padding: 52px 20px;
+      }
+      .aw-cta-band h2 {
+        font-size: 28px;
+      }
+      .aw-cta-band .aw-btn-light {
+        width: 100%;
+      }
+      .aw-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+      }
+      .aw-footer-links {
+        margin-top: 4px;
+      }
+      .aw-footer-links a {
+        margin-left: 0;
+        margin-right: 16px;
+      }
+      /* Modal slides up from bottom on mobile */
+      .aw-modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .aw-modal {
+        border-radius: var(--aw-radius) var(--aw-radius) 0 0;
+        padding: 28px 20px;
+        max-height: 92vh;
+      }
+      .aw-form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    .aw-plan-name {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .aw-plan-early {
+      background: #fff4e5;
+      color: #d97706;
+      font-size: 8px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 20px;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+      border: 1px solid #f3d19c;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="aw-nav">
+      <a href="#" class="aw-logo">Adwit<span>Ads</span></a>
+      <ul class="aw-nav-links">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#scope">What's included</a></li>
+        <li><a href="#plans">Plans</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <button class="aw-btn-dark sm" onclick="openModal('Free trial')">Get started</button>
+      <button class="aw-hamburger" id="hamburger" aria-label="Open menu" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="aw-mobile-menu" id="mobileMenu">
+      <a href="#how" onclick="toggleMenu()">How it works</a>
+      <a href="#scope" onclick="toggleMenu()">What's included</a>
+      <a href="#plans" onclick="toggleMenu()">Plans</a>
+      <a href="#faq" onclick="toggleMenu()">FAQ</a>
+      <button class="aw-mobile-cta" onclick="toggleMenu();openModal('Free trial');">Get started</button>
+    </div>
+  </header>
+  <div class="aw-ticker" aria-hidden="true">
+    <span class="aw-ticker-inner">
+      Overnight delivery Mon–Fri &nbsp;&nbsp;•&nbsp;&nbsp; Submit by 8pm, receive by 8am &nbsp;&nbsp;•&nbsp;&nbsp;
+      Unlimited requests &nbsp;&nbsp;•&nbsp;&nbsp; Just listed · open house · community ads &nbsp;&nbsp;•&nbsp;&nbsp;
+      Print-ready + digital formats &nbsp;&nbsp;•&nbsp;&nbsp; No long contracts &nbsp;&nbsp;•&nbsp;&nbsp;
+      Overnight delivery Mon–Fri &nbsp;&nbsp;•&nbsp;&nbsp; Submit by 8pm, receive by 8am &nbsp;&nbsp;•&nbsp;&nbsp;
+      Unlimited requests &nbsp;&nbsp;•&nbsp;&nbsp; Just listed · open house · community ads &nbsp;&nbsp;•&nbsp;&nbsp;
+      Print-ready + digital formats &nbsp;&nbsp;•&nbsp;&nbsp; No long contracts &nbsp;&nbsp;•&nbsp;&nbsp;
+    </span>
+  </div>
+  <section class="aw-section" id="hero">
+    <div class="aw-hero">
+      <div class="aw-hero-tag">Early Access — Limited to 50 Businesses</div>
+      <h1>Listing materials that move as fast as your market.</h1>
+      <p>Listing flyers, open house postcards, property brochures, agent branding, social media posts, sold
+        announcements — all managed from one dashboard with overnight turnaround.</p>
+      <p>Only {{spots_remaining}} spots still open</p>
+      <div class="aw-hero-btns">
+        <button class="aw-btn-dark" onclick="openModal('Free trial')">Start free trial</button>
+        <a href="#plans" class="aw-btn-outline">View plans</a>
+      </div>
+      <div class="aw-hero-pills">
+        <div class="aw-pill"><span class="aw-pill-dot"></span>Submit by 8pm → receive by 8am</div>
+        <div class="aw-pill"><span class="aw-pill-dot"></span>Consistent across every listing</div>
+        <div class="aw-pill"><span class="aw-pill-dot"></span>Simple portal workflow</div>
+      </div>
+    </div>
+  </section>
+  <hr class="aw-divider" />
+  <section class="aw-section aw-section-alt" id="how">
+    <div class="aw-section-inner">
+      <div class="aw-section-label">Process</div>
+      <div class="aw-section-title">How it works</div>
+      <div class="aw-steps">
+        <div class="aw-step"><span class="aw-step-num">01</span>
+          <h3>Subscribe</h3>
+          <p>Choose a monthly or annual plan that matches your listing volume and team size.</p><span
+            class="aw-step-arrow">→</span>
+        </div>
+        <div class="aw-step"><span class="aw-step-num">02</span>
+          <h3>Upload brand assets</h3>
+          <p>Share your logo, colors, headshot, and reference examples — optional but helpful.</p><span
+            class="aw-step-arrow">→</span>
+        </div>
+        <div class="aw-step"><span class="aw-step-num">03</span>
+          <h3>Send your request</h3>
+          <p>Use the portal to submit listing details. Track every request in one place.</p><span
+            class="aw-step-arrow">→</span>
+        </div>
+        <div class="aw-step"><span class="aw-step-num">04</span>
+          <h3>Get designs overnight</h3>
+          <p>Submit by 8pm Mon–Fri. Print-ready or digital — delivered by 8am next business day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="aw-divider" />
+  <section class="aw-section" id="scope">
+    <div class="aw-section-inner">
+      <div class="aw-section-label">Scope</div>
+      <div class="aw-section-title">What you get</div>
+      <div class="aw-scope">
+        <p>You've worked with us before through newspaper advertising. Now we've taken nearly a decade of experience
+          designing for brokerages and agents and built it into a platform that matches the speed of your market.</p>
+        <p>New listing hits the market? Submit a flyer request from your phone. Open house this weekend? Get postcards
+          designed overnight. Most requests submitted by 5pm come back by 8am the next morning. Review, mark up, and
+          approve directly in the app.</p>
+        <p>The first group in gets intro pricing locked in for the life of their account. After these 50 spots fill, the
+          platform opens at standard pricing — roughly double what this group is paying.
+        </p>
+      </div>
+    </div>
+  </section>
+  <hr class="aw-divider" />
+  <section class="aw-section aw-section-alt" id="plans">
+    <div class="aw-section-inner">
+      <div class="aw-section-label">Pricing</div>
+      <div class="aw-section-title sm">Simple, transparent plans</div>
+      <p class="aw-section-sub">Unlimited requests. Overnight turnaround on weekdays. No long-term contracts required.
+      </p>
+      <div class="aw-plans">
+        <div class="aw-plan">
+          <div class="aw-plan-name">Free</div>
+          <div class="aw-plan-price">$0 <span>/ 7-day trial</span></div>
+          <div class="aw-plan-annual">&nbsp;</div>
+          <hr />
+          <ul class="aw-plan-features">
+            <li><span class="aw-feat-check">✓</span> 3 designs per day</li>
+            <li><span class="aw-feat-check">✓</span> Overnight turnaround</li>
+            <li><span class="aw-feat-check">✓</span> Print-ready or digital</li>
+            <li><span class="aw-feat-check">✓</span> 1 user account</li>
+          </ul>
+          <button class="aw-plan-cta" onclick="openModal('Free trial')">Start free trial</button>
+        </div>
+        <div class="aw-plan">
+          <div class="aw-plan-name">Growth
+            <span class="aw-plan-early">Early Access pricing</span>
+          </div>
+          <div class="aw-plan-price">
+            <span style="text-decoration:line-through;color:#9CA3AF;font-size:18px;">$520</span>
+            <span style="font-size:38px;color:#1a1a1a;font-family: 'DM Serif Display', serif;">$320</span>
+            <span>/ mo</span>
+          </div>
+          <div class="aw-plan-annual">or $5,490/yr — <strong>2 months free</strong></div>
+          <hr />
+          <ul class="aw-plan-features">
+            <li><span class="aw-feat-check">✓</span> Unlimited requests</li>
+            <li><span class="aw-feat-check">✓</span> Overnight turnaround</li>
+            <li><span class="aw-feat-check">✓</span> Up to 3 revisions per design</li>
+            <li><span class="aw-feat-check">✓</span> Stock image sourcing</li>
+            <li><span class="aw-feat-check">✓</span> Brand Asset Portal</li>
+            <li><span class="aw-feat-check">✓</span> 1 user account</li>
+            <li><span class="aw-feat-check">✓</span> Full archive access</li>
+          </ul>
+          <button class="aw-plan-cta" onclick="openModal('Growth')">Get started</button>
+        </div>
+        <div class="aw-plan featured">
+          <div class="aw-plan-badge">Most popular</div>
+          <div class="aw-plan-name">Pro
+            <span class="aw-plan-early">Early Access pricing</span>
+          </div>
+          <div class="aw-plan-price">
+            <span style="text-decoration:line-through;color:#9CA3AF;font-size:18px;">$899</span>
+            <span style="font-size:38px;color:#1a1a1a;font-family: 'DM Serif Display', serif;">$580</span>
+            <span>/ mo</span>
+          </div>
+          <div class="aw-plan-annual">or $8,990/yr</div>
+          <hr />
+          <ul class="aw-plan-features">
+            <li><span class="aw-feat-check">✓</span> Unlimited requests</li>
+            <li><span class="aw-feat-check">✓</span> Priority handling</li>
+            <li><span class="aw-feat-check">✓</span> Up to 3 revisions per design</li>
+            <li><span class="aw-feat-check">✓</span> Print-ready + digital</li>
+            <li><span class="aw-feat-check">✓</span> Stock image sourcing</li>
+            <li><span class="aw-feat-check">✓</span> Source files included</li>
+            <li><span class="aw-feat-check">✓</span> Up to 3 users</li>
+            <li><span class="aw-feat-check">✓</span> Usage reports</li>
+          </ul>
+          <button class="aw-plan-cta" onclick="openModal('Pro')">Get started</button>
+        </div>
+        <div class="aw-plan">
+          <div class="aw-plan-name">Multi-Location
+            <span class="aw-plan-early">Early Access pricing</span>
+          </div>
+          <div class="aw-plan-price">
+            <span style="text-decoration:line-through;color:#9CA3AF;font-size:18px;">$1399</span>
+            <span style="font-size:38px;color:#1a1a1a;font-family: 'DM Serif Display', serif;">$760</span>
+            <span>/ mo</span>
+          </div>
+          <div class="aw-plan-annual">or $13,990/yr</div>
+          <hr />
+          <ul class="aw-plan-features">
+            <li><span class="aw-feat-check">✓</span> Unlimited requests</li>
+            <li><span class="aw-feat-check">✓</span> Priority delivery</li>
+            <li><span class="aw-feat-check">✓</span> Dedicated design team</li>
+            <li><span class="aw-feat-check">✓</span> Up to 3 revisions per design</li>
+            <li><span class="aw-feat-check">✓</span> Source files included</li>
+            <li><span class="aw-feat-check">✓</span> Up to 10 users</li>
+            <li><span class="aw-feat-check">✓</span> Usage reports</li>
+            <li><span class="aw-feat-check">✓</span> Full archive access</li>
+          </ul>
+          <button class="aw-plan-cta" onclick="openModal('Multi-Location')">Get started</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="aw-divider" />
+  <section class="aw-section" id="faq">
+    <div class="aw-section-inner">
+      <div class="aw-faq">
+        <div class="aw-section-label">Questions</div>
+        <div class="aw-section-title sm">Frequently asked</div>
+        <p class="aw-section-sub">Everything you need to know before getting started.</p>
+        <div class="aw-faq-item open">
+          <div class="aw-faq-q" onclick="toggleFaq(this)">How fast is the turnaround? <span class="arrow">+</span></div>
+          <div class="aw-faq-a">Overnight Monday–Friday. Submit by 8pm local time, receive by 8am next business day.
+            Weekends are excluded.</div>
+        </div>
+        <div class="aw-faq-item">
+          <div class="aw-faq-q" onclick="toggleFaq(this)">Is it really unlimited? <span class="arrow">+</span></div>
+          <div class="aw-faq-a">Yes — submit as many requests as you want. Plans are built for different levels of
+            monthly activity. If your usage consistently exceeds your plan's capacity, we'll reach out and recommend the
+            right plan.</div>
+        </div>
+        <div class="aw-faq-item">
+          <div class="aw-faq-q" onclick="toggleFaq(this)">How do revisions work? <span class="arrow">+</span></div>
+          <div class="aw-faq-a">Each design includes up to 3 revisions. A full redesign or major layout change counts as
+            a new request.</div>
+        </div>
+        <div class="aw-faq-item">
+          <div class="aw-faq-q" onclick="toggleFaq(this)">Do you provide stock images? <span class="arrow">+</span>
+          </div>
+          <div class="aw-faq-a">Yes. Stock image sourcing is included in Growth, Pro, and Multi-Location plans when
+            needed.</div>
+        </div>
+        <div class="aw-faq-item">
+          <div class="aw-faq-q" onclick="toggleFaq(this)">Do I get source files? <span class="arrow">+</span></div>
+          <div class="aw-faq-a">Source files are included in Pro and Multi-Location. Growth can add source files as a
+            monthly add-on.</div>
+        </div>
+        <div class="aw-faq-item">
+          <div class="aw-faq-q" onclick="toggleFaq(this)">Can multiple people use the account? <span
+              class="arrow">+</span></div>
+          <div class="aw-faq-a">Yes. Growth: 1 user · Pro: up to 3 users · Multi-Location: up to 10 users.</div>
+        </div>
+        <div class="aw-faq-item">
+          <div class="aw-faq-q" onclick="toggleFaq(this)">Can I cancel anytime? <span class="arrow">+</span></div>
+          <div class="aw-faq-a">You can cancel anytime before renewal. Downgrades apply from the next billing cycle. No
+            mid-month refunds.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="aw-cta-band">
+    <h2>Ready to start?</h2>
+    <p>Pick a plan and start sending design requests today. First 7 days are on us.</p>
+    <button class="aw-btn-light" onclick="openModal('Free trial')">Start free trial →</button>
+  </section>
+  <footer class="aw-footer">
+    <p>AdwitAds © 2025. All rights reserved. · version 5.0</p>
+    <div class="aw-footer-links"><a href="#">About</a><a href="#">Contact</a><a href="#">Terms</a><a
+        href="#">Privacy</a></div>
+  </footer>
+  <!-- MODAL — DEV NOTE: replace with KTModal when integrating into Metronic repo. See automotive.html for full integration guide. -->
+  <div class="aw-modal-backdrop" id="modalBackdrop" onclick="handleBackdropClick(event)">
+    <div class="aw-modal">
+      <button class="aw-modal-close" onclick="closeModal()">&times;</button>
+      <h2>Create your account</h2>
+      <p>Get started in minutes. No credit card required for the free trial.</p>
+      <div class="aw-selected-plan"><span>Selected plan</span><strong id="modalPlanLabel">Free trial</strong></div>
+      <div class="aw-form-row">
+        <div class="aw-form-group"><label for="f_first">First name</label><input id="f_first" type="text"
+            placeholder="e.g. Neha" autocomplete="given-name" /></div>
+        <div class="aw-form-group"><label for="f_last">Last name</label><input id="f_last" type="text"
+            placeholder="e.g. Kapoor" autocomplete="family-name" /></div>
+      </div>
+      <div class="aw-form-group"><label for="f_biz">Agency / business name</label><input id="f_biz" type="text"
+          placeholder="Your agency name" autocomplete="organization" /></div>
+      <div class="aw-form-group"><label for="f_email">Email address</label><input id="f_email" type="email"
+          placeholder="you@youragency.com" autocomplete="email" /></div>
+      <div class="aw-form-group"><label for="f_phone">Phone number</label><input id="f_phone" type="tel"
+          placeholder="+91 98765 43210" autocomplete="tel" /></div>
+      <!-- DEV NOTE: wire to POST /weborders/index.php/signup/create -->
+      <button class="aw-submit-btn" id="submitBtn" onclick="handleSignup()">Create account</button>
+      <p id="formFeedback" style="margin-top:10px;font-size:13px;display:none;"></p>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/metronic-framework@9.1.3/dist/js/scripts.bundle.min.js"></script>
+  <script>
+    function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); document.getElementById('hamburger').classList.toggle('open'); }
+    function toggleFaq(el) { el.parentElement.classList.toggle('open'); }
+    function openModal(plan) { document.getElementById('modalPlanLabel').textContent = plan; document.getElementById('modalBackdrop').classList.add('active'); document.getElementById('formFeedback').style.display = 'none'; document.body.style.overflow = 'hidden'; }
+    function closeModal() { document.getElementById('modalBackdrop').classList.remove('active'); document.body.style.overflow = ''; }
+    function handleBackdropClick(e) { if (e.target === document.getElementById('modalBackdrop')) closeModal(); }
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+    async function handleSignup() {
+      const btn = document.getElementById('submitBtn');
+      const payload = { first_name: document.getElementById('f_first').value.trim(), last_name: document.getElementById('f_last').value.trim(), business_name: document.getElementById('f_biz').value.trim(), email: document.getElementById('f_email').value.trim(), phone: document.getElementById('f_phone').value.trim(), plan: document.getElementById('modalPlanLabel').textContent };
+      if (!payload.first_name || !payload.email || !payload.business_name) { showFeedback('Please fill in your name, email and business name.', 'error'); return; }
+      btn.textContent = 'Creating account…'; btn.disabled = true;
+      await new Promise(r => setTimeout(r, 900));
+      showFeedback('Account created! Redirecting you to your dashboard…', 'success');
+      btn.textContent = 'Create account'; btn.disabled = false;
+    }
+    function showFeedback(msg, type) { const el = document.getElementById('formFeedback'); el.textContent = msg; el.style.color = type === 'error' ? '#c62828' : '#2e7d32'; el.style.display = 'block'; }
+  </script>
+</body>
+</html>

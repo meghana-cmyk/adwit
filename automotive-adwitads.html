@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdwitAds — Professional Designs for Your Dealership</title>
+  <!--
+  ============================================================
+  DEV NOTE — METRONIC ASSET SOURCE
+  ============================================================
+  Currently using Metronic 9 via public CDN for standalone preview.
+  When integrating into the AdwitAds Metronic repository, replace
+  the two CDN lines (CSS here + JS at bottom of body) with your
+  local build paths. Examples:
+    Compiled bundle (most common):
+      <link rel="stylesheet" href="/assets/css/styles.bundle.css" />
+      <script src="/assets/js/scripts.bundle.js"></script>
+    Webpack / Vite source import (if building from source):
+      import '/path/to/metronic/src/sass/style.scss'
+      import '/path/to/metronic/src/js/scripts'
+  Pin the CDN version (9.1.3 below) to avoid silent breaking
+  changes if keeping CDN on the public subdomain.
+  ============================================================
+  -->
+  <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/metronic-framework@9.1.3/dist/css/styles.bundle.min.css" /> -->
+  <!-- Google Fonts — keep regardless of Metronic source -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap"
+    rel="stylesheet" />
+  	<link href="file:\\C:\Users\Macmini2\Documents\landing_new\custom_landing.css" rel="stylesheet" />
+  
+</head>
+<body>
+  <!--
+============================================================
+NAV
+DEV NOTE: The mobile hamburger + .aw-mobile-menu below is a
+lightweight custom implementation. If your Metronic repo is
+already using KTDrawer for sidebars, you can replace it:
+  1. Add data-kt-drawer="true" and data-kt-drawer-activate="true"
+     data-kt-drawer-toggle="#kt_drawer_toggle" to the menu element
+  2. Initialise: KTDrawer.createInstances()
+  3. Docs: https://keenthemes.com/metronic/tailwind/docs/components/drawer
+============================================================
+-->
+  <header>
+    <nav class="aw-nav">
+      <a href="#" class="aw-logo">Adwit<span>Ads</span></a>
+      <ul class="aw-nav-links">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#scope">What's included</a></li>
+        <li><a href="#plans">Plans</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <button class="aw-btn-dark sm" onclick="openModal('Free trial')">Get started</button>
+      <button class="aw-hamburger" id="hamburger" aria-label="Open menu" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="aw-mobile-menu" id="mobileMenu">
+      <a href="#how" onclick="toggleMenu()">How it works</a>
+      <a href="#scope" onclick="toggleMenu()">What's included</a>
+      <a href="#plans" onclick="toggleMenu()">Plans</a>
+      <a href="#faq" onclick="toggleMenu()">FAQ</a>
+      <button class="aw-mobile-cta" onclick="toggleMenu(); openModal('Free trial');">Get started</button>
+    </div>
+  </header>
+  <!-- Scrolling ticker — fun element -->
+  <div class="aw-ticker" aria-hidden="true">
+    <span class="aw-ticker-inner">
+      Overnight delivery Mon–Fri &nbsp;&nbsp;•&nbsp;&nbsp; Submit by 8pm, receive by 8am &nbsp;&nbsp;•&nbsp;&nbsp;
+      Unlimited requests &nbsp;&nbsp;•&nbsp;&nbsp; Print-ready + digital formats &nbsp;&nbsp;•&nbsp;&nbsp; Stock image
+      sourcing included &nbsp;&nbsp;•&nbsp;&nbsp; Brand Asset Portal &nbsp;&nbsp;•&nbsp;&nbsp; No long contracts
+      &nbsp;&nbsp;•&nbsp;&nbsp;
+      Overnight delivery Mon–Fri &nbsp;&nbsp;•&nbsp;&nbsp; Submit by 8pm, receive by 8am &nbsp;&nbsp;•&nbsp;&nbsp;
+      Unlimited requests &nbsp;&nbsp;•&nbsp;&nbsp; Print-ready + digital formats &nbsp;&nbsp;•&nbsp;&nbsp; Stock image
+      sourcing included &nbsp;&nbsp;•&nbsp;&nbsp; Brand Asset Portal &nbsp;&nbsp;•&nbsp;&nbsp; No long contracts
+      &nbsp;&nbsp;•&nbsp;&nbsp;
+    </span>
+  </div>
+  <!-- HERO -->
+  <section class="aw-section" id="hero">
+    <div class="aw-hero">
+      <div class="aw-hero-tag">Early Access — Limited to 50 Businesses</div>
+      <h1>Professional designs for your dealership.<br><em>Submitted today,
+        </em> delivered tomorrow.</h1>
+      <p>Sale flyers, lot banners, social posts, service specials — all managed from one dashboard with
+        next-business-day turnaround.</p>
+      <p>Only {{spots_remaining}} spots still open</p>
+      <div class="aw-hero-btns">
+        <button class="aw-btn-dark" onclick="openModal('Free trial')">Start free trial</button>
+        <a href="#plans" class="aw-btn-outline">View plans</a>
+      </div>
+      <div class="aw-hero-pills">
+        <div class="aw-pill"><span class="aw-pill-dot"></span>Submit by 8pm → receive by 8am</div>
+        <div class="aw-pill"><span class="aw-pill-dot"></span>Unlimited requests</div>
+        <div class="aw-pill"><span class="aw-pill-dot"></span>Simple portal workflow</div>
+      </div>
+    </div>
+  </section>
+  <hr class="aw-divider" />
+  <!-- HOW IT WORKS -->
+  <section class="aw-section aw-section-alt" id="how">
+    <div class="aw-section-inner">
+      <div class="aw-section-label">Process</div>
+      <div class="aw-section-title">How it works</div>
+      <div class="aw-steps">
+        <div class="aw-step">
+          <span class="aw-step-num">01</span>
+          <h3>Subscribe</h3>
+          <p>Choose a monthly or annual plan that fits your dealership's ad volume.</p>
+          <span class="aw-step-arrow">→</span>
+        </div>
+        <div class="aw-step">
+          <span class="aw-step-num">02</span>
+          <h3>Upload brand assets</h3>
+          <p>Share your logo, colors, and reference examples — optional but helpful.</p>
+          <span class="aw-step-arrow">→</span>
+        </div>
+        <div class="aw-step">
+          <span class="aw-step-num">03</span>
+          <h3>Send your request</h3>
+          <p>Use the portal to submit design briefs and track every request in one place.</p>
+          <span class="aw-step-arrow">→</span>
+        </div>
+        <div class="aw-step">
+          <span class="aw-step-num">04</span>
+          <h3>Get designs overnight</h3>
+          <p>Submit by 8pm Mon–Fri. Delivered by 8am next business day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="aw-divider" />
+  <!-- WHAT'S COVERED -->
+  <section class="aw-section" id="scope">
+    <div class="aw-section-inner">
+      <div class="aw-section-label">Scope</div>
+      <div class="aw-section-title">What you get</div>
+      <div class="aw-scope">
+        <p>You've worked with us before through newspaper advertising. Now we've taken nearly a decade of experience
+          designing for dealerships and auto businesses and built it into a platform that's faster, easier, and always
+          available.</p>
+        <p>Submit a design request from your phone or desktop — a weekend sale flyer, an inventory banner, social media
+          graphics for a new arrival, a service specials poster. Most requests submitted by 5pm come back by 8am the
+          next morning. Review, mark up, and approve directly in the app. No more email chains. No more lost files. No
+          more missed deadlines.
+          The first group in gets intro pricing locked in for the life of their account. After these 50 spots fill, the
+          platform opens at standard pricing — roughly double what this group is paying.</p>
+        <!-- <div class="aw-scope-col">
+        <h3><span class="aw-badge-no">✕</span> Not included</h3>
+        <ul class="aw-scope-list">
+          <li><span class="aw-badge-no">✕</span> Logos or brand identity</li>
+          <li><span class="aw-badge-no">✕</span> Packaging design</li>
+          <li><span class="aw-badge-no">✕</span> Website design</li>
+          <li><span class="aw-badge-no">✕</span> Presentations</li>
+          <li><span class="aw-badge-no">✕</span> Multi-page layouts</li>
+        </ul>
+        <p class="aw-scope-note">Need something outside your plan? We'll provide a separate quote.</p>
+      </div> -->
+      </div>
+    </div>
+  </section>
+  <hr class="aw-divider" />
+  <!-- PRICING -->
+  <section class="aw-section aw-section-alt" id="plans">
+    <div class="aw-section-inner">
+      <div class="aw-section-label">Pricing</div>
+      <div class="aw-section-title sm">Simple, transparent plans</div>
+      <p class="aw-section-sub">Unlimited requests. Overnight turnaround on weekdays. No long-term contracts required.
+      </p>
+      <div class="aw-plans">
+        <div class="aw-plan">
+          <div class="aw-plan-name">Free</div>
+          <div class="aw-plan-price">$0 </div>
+          <div class="aw-plan-annual">2 month trial</div>
+          <hr />
+          <ul class="aw-plan-features">
+            <li><span class="aw-feat-check">✓</span> 3 designs per day</li>
+            <li><span class="aw-feat-check">✓</span> Overnight turnaround</li>
+            <li><span class="aw-feat-check">✓</span> Print-ready or digital</li>
+            <!-- <li><span class="aw-feat-check">✓</span> 1 user account</li> -->
+            <li><span class="aw-feat-check">✓</span> Social Media Post, Website Hero Banner, Billboard, Flyer, Poster,
+              Newspaper Ad, Brochure, Car Label/Showroom Display, In-store Banner,TV Slide</li>
+          </ul>
+          <button class="aw-plan-cta" onclick="openModal('Free trial')">Start free trial</button>
+        </div>
+        <div class="aw-plan">
+          <div class="aw-plan-name">Growth</div>
+          <div class="aw-plan-price">$520 <span>/ mo</span></div>
+          <div class="aw-plan-annual">Upto 2 year contract</div>
+          <hr />
+          <ul class="aw-plan-features">
+            <!-- <li><span class="aw-feat-check">✓</span> Unlimited requests</li> -->
+            <li><span class="aw-feat-check">✓</span> Overnight turnaround</li>
+            <li><span class="aw-feat-check">✓</span> Up to 3 revisions per design</li>
+            <li><span class="aw-feat-check">✓</span> Stock image sourcing</li>
+            <li><span class="aw-feat-check">✓</span> Brand Asset Portal</li>
+            <!-- <li><span class="aw-feat-check">✓</span> 1 user account</li> -->
+              <li><span class="aw-feat-check">✓</span> Social Media Post, Website Hero Banner, Billboard, Flyer, Poster,
+              Newspaper Ad, Brochure, Car Label/Showroom Display, In-store Banner,TV Slide</li>
+            <li><span class="aw-feat-check">✓</span> Full archive access</li>
+          </ul>
+          <button class="aw-plan-cta" onclick="openModal('Growth')">Get started</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="aw-divider" />
+  <!-- FAQ -->
+  <section class="aw-section" id="faq">
+    <div class="aw-section-inner">
+      <div class="aw-faq">
+        <div class="aw-section-label">Questions</div>
+        <div class="aw-section-title sm">Frequently asked</div>
+        <p class="aw-section-sub">Everything you need to know before getting started.</p>
+        <div class="aw-faq-item open">
+          <div class="aw-faq-q" onclick="toggleFaq(this)">How fast is the turnaround? <span class="arrow">+</span></div>
+          <div class="aw-faq-a">Overnight Monday–Friday. Submit by 8pm local time, receive by 8am next business day.
+            Weekends are excluded.</div>
+        </div>
+        <div class="aw-faq-item">
+          <div class="aw-faq-q" onclick="toggleFaq(this)">Is it really unlimited? <span class="arrow">+</span></div>
+          <div class="aw-faq-a">Yes — submit as many requests as you want. Plans are built for different levels of
+            monthly activity. If your usage consistently exceeds your plan's capacity, we'll reach out and recommend the
+            right plan.</div>
+        </div>
+        <div class="aw-faq-item">
+          <div class="aw-faq-q" onclick="toggleFaq(this)">How do revisions work? <span class="arrow">+</span></div>
+          <div class="aw-faq-a">Each design includes up to 3 revisions. A full redesign or major layout change counts as
+            a new request.</div>
+        </div>
+        <div class="aw-faq-item">
+          <div class="aw-faq-q" onclick="toggleFaq(this)">Do you provide stock images? <span class="arrow">+</span>
+          </div>
+          <div class="aw-faq-a">Yes. Stock image sourcing is included in Growth, Pro, and Multi-Location plans when
+            needed.</div>
+        </div>
+        <div class="aw-faq-item">
+          <div class="aw-faq-q" onclick="toggleFaq(this)">Do I get source files? <span class="arrow">+</span></div>
+          <div class="aw-faq-a">Source files are included in Pro and Multi-Location. Growth can add source files as a
+            monthly add-on.</div>
+        </div>
+        <div class="aw-faq-item">
+          <div class="aw-faq-q" onclick="toggleFaq(this)">Can multiple people use the account? <span
+              class="arrow">+</span></div>
+          <div class="aw-faq-a">Yes. Growth: 1 user · Pro: up to 3 users · Multi-Location: up to 10 users.</div>
+        </div>
+        <div class="aw-faq-item">
+          <div class="aw-faq-q" onclick="toggleFaq(this)">Can I cancel anytime? <span class="arrow">+</span></div>
+          <div class="aw-faq-a">You can cancel anytime before renewal. Downgrades apply from the next billing cycle. No
+            mid-month refunds.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CTA BAND -->
+  <section class="aw-cta-band">
+    <h2>Ready to start?</h2>
+    <p>Pick a plan and start sending design requests today. First 7 days are on us.</p>
+    <button class="aw-btn-light" onclick="openModal('Free trial')">Start free trial →</button>
+  </section>
+  <!-- FOOTER -->
+  <footer class="aw-footer">
+    <p>AdwitAds © 2025. All rights reserved. · version 5.0</p>
+    <!-- <div class="aw-footer-links">
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">Terms</a>
+      <a href="#">Privacy</a>
+    </div> -->
+  </footer>
+  <!--
+============================================================
+SIGN UP MODAL
+DEV NOTE: This is a lightweight custom modal.
+To replace with Metronic's KTModal:
+  1. Wrap .aw-modal in <div id="kt_modal_signup" class="modal fade">
+  2. Use data-bs-toggle="modal" data-bs-target="#kt_modal_signup"
+     on trigger buttons instead of onclick="openModal()"
+  3. Replace openModal() / closeModal() with Bootstrap's modal API:
+       const modal = new bootstrap.Modal(document.getElementById('kt_modal_signup'))
+       modal.show() / modal.hide()
+  4. Metronic modal examples:
+       https://keenthemes.com/metronic/tailwind/docs/components/modal
+============================================================
+-->
+  <div class="aw-modal-backdrop" id="modalBackdrop" onclick="handleBackdropClick(event)">
+    <div class="aw-modal">
+      <button class="aw-modal-close" onclick="closeModal()" aria-label="Close"><i class="ki-filled ki-cross"></i></button>
+      <h2>Create your account</h2>
+      <p>Get started in minutes. No credit card required for the free trial.</p>
+      <div class="aw-selected-plan">
+        <span>Selected plan</span>
+        <strong id="modalPlanLabel">Free trial</strong>
+      </div>
+      <!--
+    DEV INTEGRATION — FORM SUBMISSION
+    ==================================
+    Option A  CodeIgniter 3 controller (existing AdwitAds stack):
+              POST to /weborders/index.php/signup/create
+              Add <?= csrf_field() ?> and handle in Signup_controller.
+              On success, redirect to the client dashboard.
+    Option B  AJAX / fetch (stay on page, handle inline):
+              See handleSignup() in the script below.
+              Endpoint: POST /api/signup (or your CI route).
+              Expected response JSON:
+                { "success": true,  "redirect": "/dashboard" }
+                { "success": false, "message": "Email already exists." }
+    Option C  Metronic KTStepper (multi-step wizard):
+              Wrap each field group in [data-kt-stepper-element="content"].
+              Trigger stepper.goNext() from this button.
+              Docs: https://keenthemes.com/metronic/tailwind/docs/components/stepper
+    -->
+      <div class="aw-form-row">
+        <div class="aw-form-group">
+          <label for="f_first">First name</label>
+          <input id="f_first" type="text" placeholder="e.g. Rahul" autocomplete="given-name" />
+        </div>
+        <div class="aw-form-group">
+          <label for="f_last">Last name</label>
+          <input id="f_last" type="text" placeholder="e.g. Sharma" autocomplete="family-name" />
+        </div>
+      </div>
+      <div class="aw-form-group">
+        <label for="f_biz">Business name</label>
+        <input id="f_biz" type="text" placeholder="Your dealership name" autocomplete="organization" />
+      </div>
+      <div class="aw-form-group">
+        <label for="f_email">Email address</label>
+        <input id="f_email" type="email" placeholder="you@dealership.com" autocomplete="email" />
+      </div>
+      <div class="aw-form-group">
+        <label for="f_phone">Phone number</label>
+        <input id="f_phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" />
+      </div>
+      <!-- DEV NOTE: wire this button to handleSignup() or your own submit logic -->
+      <button class="aw-submit-btn" id="submitBtn" onclick="handleSignup()">Create account</button>
+      <p id="formFeedback" style="margin-top:10px;font-size:13px;display:none;"></p>
+    </div>
+  </div>
+  <!--
+============================================================
+METRONIC JS
+DEV NOTE: Swap CDN path for your local bundle:
+  <script src="/assets/js/scripts.bundle.js"></script>
+ES module import:
+  import KTComponents from '/path/to/metronic/src/js/index'
+  KTComponents.init()
+============================================================
+-->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/metronic-framework@9.1.3/dist/js/scripts.bundle.min.js"></script> -->
+  <script>
+    /* ── MOBILE NAV ── */
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+      document.getElementById('hamburger').classList.toggle('open');
+    }
+    /* Close menu on any nav link click (already handled inline via onclick) */
+    /* ── FAQ ACCORDION ── */
+    function toggleFaq(el) {
+      el.parentElement.classList.toggle('open');
+    }
+    /* ── MODAL ── */
+    function openModal(plan) {
+      document.getElementById('modalPlanLabel').textContent = plan;
+      document.getElementById('modalBackdrop').classList.add('active');
+      document.getElementById('formFeedback').style.display = 'none';
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    function handleBackdropClick(e) {
+      if (e.target === document.getElementById('modalBackdrop')) closeModal();
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeModal();
+    });
+    /*
+    ── FORM SUBMIT — DEV INTEGRATION PLACEHOLDER ────────────────
+    Replace the body of this function with your actual API call.
+    Option A — CodeIgniter full-page POST:
+      document.getElementById('signupForm').submit();
+      (Add id="signupForm" and action/method attrs to a <form> wrapper)
+    Option B — Fetch to existing CI endpoint:
+      const res  = await fetch('/weborders/index.php/signup/create', {
+        method:  'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Requested-With': 'XMLHttpRequest'
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.success) { window.location.href = data.redirect || '/dashboard'; return; }
+      showFeedback(data.message || 'Something went wrong.', 'error');
+    ─────────────────────────────────────────────────────────── */
+    async function handleSignup() {
+      const btn = document.getElementById('submitBtn');
+      const plan = document.getElementById('modalPlanLabel').textContent;
+      const payload = {
+        first_name: document.getElementById('f_first').value.trim(),
+        last_name: document.getElementById('f_last').value.trim(),
+        business_name: document.getElementById('f_biz').value.trim(),
+        email: document.getElementById('f_email').value.trim(),
+        phone: document.getElementById('f_phone').value.trim(),
+        plan: plan
+      };
+      if (!payload.first_name || !payload.email || !payload.business_name) {
+        showFeedback('Please fill in your name, email and business name.', 'error');
+        return;
+      }
+      btn.textContent = 'Creating account…';
+      btn.disabled = true;
+      /*
+      TODO: Replace simulation below with real fetch call (see comment above).
+      */
+      await new Promise(r => setTimeout(r, 900)); /* simulated network delay */
+      showFeedback('Account created! Redirecting you to your dashboard…', 'success');
+      /* On real success: window.location.href = '/dashboard'; */
+      btn.textContent = 'Create account';
+      btn.disabled = false;
+    }
+    function showFeedback(msg, type) {
+      const el = document.getElementById('formFeedback');
+      el.textContent = msg;
+      el.style.color = type === 'error' ? '#c62828' : '#2e7d32';
+      el.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
